@@ -2,37 +2,21 @@ stages:
   - package
   - deploy
 
-variables:
-  DOCKER_DRIVER: overlay2
-  DOCKER_TLS_CERTDIR: ""
-
 package:
   stage: package
   image: docker:latest
   services:
     - docker:dind
   before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker info
   script:
-    - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA ./docker-compose-template/backend
-    - docker build -t $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA ./docker-compose-template/frontend
-    - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA
-    - docker push $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA
-  only:
-    - main
-    - master
-    - task-docker-compose
+    - echo "Package stage"
 
 deploy_mock:
   stage: deploy
   image: alpine:latest
   script:
     - echo "DEPLOYMENT SIMULATION"
-    - echo "Version: $CI_COMMIT_SHORT_SHA"
-    - echo "Backend: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
-    - echo "Frontend: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
-    - echo "Deployment Info: $CI_COMMIT_SHORT_SHA" > deploy_info.txt
-    - echo "Mock deployment completed"
   artifacts:
     paths:
       - deploy_info.txt

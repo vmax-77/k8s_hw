@@ -20,20 +20,12 @@ package:
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    # Сборка backend образа
     - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA ./docker-compose-template/backend
-    # Сборка frontend образа
     - docker build -t $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA ./docker-compose-template/frontend
-    
-    # Публикация с тегом
     - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA
     - docker push $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA
-    
-    # Тегирование latest
     - docker tag $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE/backend:latest
     - docker tag $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE/frontend:latest
-    
-    # Публикация latest
     - docker push $CI_REGISTRY_IMAGE/backend:latest
     - docker push $CI_REGISTRY_IMAGE/frontend:latest
   only:
@@ -49,26 +41,11 @@ deploy_mock:
     - cpu
     - internal
   script:
-    - echo "STARTING DEPLOYMENT SIMULATION"
-    - echo "DEPLOYMENT SIMULATION COMPLETED"
-    
-    - echo "DEPLOYMENT INFO" > deploy_info.txt
-    - echo "================" >> deploy_info.txt
-    - echo "Version: $CI_COMMIT_SHORT_SHA" >> deploy_info.txt
-    - echo "Commit: $CI_COMMIT_SHA" >> deploy_info.txt
-    - echo "Branch: $CI_COMMIT_BRANCH" >> deploy_info.txt
-    - echo "Deployed at: $(date)" >> deploy_info.txt
-    - echo "Backend image: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA" >> deploy_info.txt
-    - echo "Frontend image: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA" >> deploy_info.txt
-    - echo "================" >> deploy_info.txt
-    - echo "Mock deployment completed successfully" >> deploy_info.txt
-    
-    - cat deploy_info.txt
-  artifacts:
-    name: "deployment_${CI_COMMIT_SHORT_SHA}"
-    paths:
-      - deploy_info.txt
-    expire_in: 1 week
+    - echo "DEPLOYMENT SIMULATION"
+    - echo "Version: $CI_COMMIT_SHORT_SHA"
+    - echo "Backend image: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
+    - echo "Frontend image: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
+    - echo "Mock deployment completed"
   only:
     - main
     - master

@@ -40,7 +40,11 @@ deploy_mock:
     - common
     - cpu
     - internal
-  script: echo "Deploy simulation" && echo "Version: $CI_COMMIT_SHORT_SHA"
+  script:
+    - 'echo "DEPLOYMENT SIMULATION: version $CI_COMMIT_SHORT_SHA"'
+    - echo "Mock deployment completed"
+    - echo "Backend image: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
+    - echo "Frontend image: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
   artifacts:
     paths:
       - deploy_info.txt

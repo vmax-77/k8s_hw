@@ -2,10 +2,6 @@ stages:
   - package
   - deploy
 
-variables:
-  DOCKER_DRIVER: overlay2
-  DOCKER_TLS_CERTDIR: ""
-
 package:
   stage: package
   tags:
@@ -40,15 +36,7 @@ deploy_mock:
     - common
     - cpu
     - internal
-  script:
-    - 'echo "DEPLOYMENT SIMULATION: version $CI_COMMIT_SHORT_SHA"'
-    - echo "Mock deployment completed"
-    - echo "Backend image: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
-    - echo "Frontend image: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
-  artifacts:
-    paths:
-      - deploy_info.txt
-    expire_in: 1 week
+  script: "echo 'DEPLOYMENT SIMULATION' && echo 'Version: $CI_COMMIT_SHORT_SHA' && echo 'Mock deployment completed'"
   only:
     - main
     - master

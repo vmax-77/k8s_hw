@@ -4,12 +4,24 @@ stages:
 
 package:
   stage: package
+  tags:
+    - amd64
+    - common
+    - cpu
+    - dind
+    - internal
   script:
     - echo "Package stage"
 
 deploy_mock:
   stage: deploy
-  script: echo "Deploy stage"
+  tags:
+    - amd64
+    - common
+    - cpu
+    - internal
+  script:
+    - echo "Deploy stage"
   only:
     - main
     - master

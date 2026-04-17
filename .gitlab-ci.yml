@@ -1,4 +1,4 @@
-Stages:
+stages:
   - package
   - deploy
 
@@ -6,8 +6,6 @@ variables:
   DOCKER_DRIVER: overlay2
   DOCKER_TLS_CERTDIR: ""
   DOCKER_HOST: tcp://docker:2375
-  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
-  IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
 
 default:
   image: docker:latest
@@ -19,21 +17,36 @@ default:
 package:
   stage: package
   script:
-    - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA ./backend
-    - docker build -t $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA ./frontend
+    - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA ./docker-compose-template/backend
+    - docker build -t $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA ./docker-compose-template/frontend
     
+    # Публикация
     - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA
     - docker push $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA
+    
+    # Тегирование
+    - docker tag $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE/backend:latest
+    - docker tag $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE/frontend:latest
+    - docker push $CI_REGISTRY_IMAGE/backend:latest
+    - docker push $CI_REGISTRY_IMAGE/frontend:latest
   only:
     - main
     - master
-  tags:
+    - task-docker-compose
     - docker
 
 deploy_mock:
   stage: deploy
   script:
     - echo "DEPLOYMENT SIMULATION"
+    - echo "Deploying version: $CI_COMMIT_SHORT_SHA"
+    - echo "Backend image: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
+    - echo "Frontend image: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
+    # Создаём файл с информацией о деплое
+    - echo "Deployment Info: $CI_COMMIT_SHORT_SHA" > deploy_info.txt
+    - echo "Deployed at: $(date)" >> deploy_info.txt
+    - echo "Backend image: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA" >> deploy_info.txt
+    - echo "Frontend image: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA" >> deploy_info.txt
     - echo "Mock deployment completed"
   artifacts:
     name: "deployment_$CI_COMMIT_SHORT_SHA"
@@ -43,5 +56,6 @@ deploy_mock:
   only:
     - main
     - master
+    - task-docker-compose
   tags:
     - docker

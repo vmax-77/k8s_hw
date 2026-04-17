@@ -33,7 +33,6 @@ package:
     - main
     - master
     - task-docker-compose
-    - docker
 
 deploy_mock:
   stage: deploy

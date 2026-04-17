@@ -19,12 +19,8 @@ package:
   script:
     - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA ./docker-compose-template/backend
     - docker build -t $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA ./docker-compose-template/frontend
-    
-    # Публикация
     - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA
     - docker push $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA
-    
-    # Тегирование
     - docker tag $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE/backend:latest
     - docker tag $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE/frontend:latest
     - docker push $CI_REGISTRY_IMAGE/backend:latest
@@ -38,16 +34,10 @@ deploy_mock:
   stage: deploy
   script:
     - echo "DEPLOYMENT SIMULATION"
-    - echo "Deploying version: $CI_COMMIT_SHORT_SHA"
-    - echo "Backend image: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
-    - echo "Frontend image: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA"
-    - echo "Deployment Info: $CI_COMMIT_SHORT_SHA" > deploy_info.txt
-    - echo "Deployed at: $(date)" >> deploy_info.txt
-    - echo "Backend image: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA" >> deploy_info.txt
-    - echo "Frontend image: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA" >> deploy_info.txt
     - echo "Mock deployment completed"
+    - echo "Deployed version: $CI_COMMIT_SHORT_SHA" > deploy_info.txt
   artifacts:
-    name: "deployment_${CI_COMMIT_SHORT_SHA}"
+    name: deployment_$CI_COMMIT_SHORT_SHA
     paths:
       - deploy_info.txt
     expire_in: 1 week
@@ -55,5 +45,3 @@ deploy_mock:
     - main
     - master
     - task-docker-compose
-  tags:
-    - docker

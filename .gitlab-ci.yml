@@ -1,6 +1,7 @@
 stages:
   - package
   - deploy
+  - deploy:production
 
 variables:
   DOCKER_HOST: tcp://docker:2375
@@ -43,3 +44,21 @@ deploy_mock:
   only:
     - main
     - master
+
+deploy:production:
+  stage: deploy:production
+  tags:
+    - amd64
+    - common
+    - cpu
+    - internal
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client curl docker-cli-compose
+  script:
+    - chmod +x scripts/deploy.sh
+    - ./scripts/deploy.sh
+  only:
+    - task-deploy
+    - master
+  when: manual

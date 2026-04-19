@@ -9,7 +9,7 @@ package:
     - common
     - cpu
     - dind
-    - internal
+    - external
   image: docker:latest
   services:
     - docker:dind

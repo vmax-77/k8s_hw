@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Виртуальное окружение
+venv/
+env/
+ENV/
+.venv
+.env
+.venv/
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-*
+
+# Логи и базы данных
+*.log
+*.sql
+*.sqlite
+*.db
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Git
+.git/
+.gitignore
+
+# Тесты
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+
+# Документация
+README.md
+docs/
+*.md
+
+# Временные файлы
+tmp/
+temp/
+*.tmp
+
+# Файлы окружения
+.env
+.env.local
+.env.*.local
+
+# Файлы, специфичные для проекта
+init_db.py  # можно временно закомментировать, если нужен в контейнере
+test_*.py
+*_test.py

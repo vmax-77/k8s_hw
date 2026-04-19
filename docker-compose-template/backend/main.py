@@ -33,6 +33,7 @@ class UserCreate(BaseModel):
 
 
 templates = Jinja2Templates(directory="templates")
+templates.env.cache = None
 
 app = FastAPI()
 
@@ -54,11 +55,12 @@ def get_users_api(db: Session = Depends(get_db)):
 
 
 @app.get('/users', response_class=HTMLResponse)
-def get_users(
-    request: Request, db: Session = Depends(get_db)):
-    return templates.TemplateResponse(
-        'users.html', {"request": request, "users": db.query(User).all()}
-    )
+def get_users(request: Request, db: Session = Depends(get_db)):
+    users = db.query(User).all()
+    return templates.TemplateResponse('users.html', {
+        "request": request,
+        "users": users
+    })
 
 
 @app.post('/users')

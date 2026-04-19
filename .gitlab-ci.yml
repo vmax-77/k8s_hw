@@ -31,7 +31,6 @@ package:
   only:
     - main
     - master
-    - task-docker-compose
 
 deploy_mock:
   stage: deploy
@@ -44,4 +43,3 @@ deploy_mock:
   only:
     - main
     - master
-    - task-docker-compose

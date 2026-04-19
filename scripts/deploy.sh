@@ -3,7 +3,7 @@ set -e
 
 echo "Starting deployment to $DEPLOY_SERVER"
 
-# Копируем файл с приватным ключом
+# Копируем файл с ключом
 cp "$SSH_PRIVATE_KEY" /tmp/deploy_key
 chmod 600 /tmp/deploy_key
 

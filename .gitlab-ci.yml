@@ -40,7 +40,7 @@ deploy_mock:
     - common
     - cpu
     - internal
-  script: echo "DEPLOYMENT SIMULATION" && echo "Version: $CI_COMMIT_SHORT_SHA" && echo "Mock deployment completed"
+  script: 'echo "DEPLOYMENT SIMULATION" && echo "Version: $CI_COMMIT_SHORT_SHA" && echo "Mock deployment completed"'
   only:
     - main
     - master

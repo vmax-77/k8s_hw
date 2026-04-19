@@ -2,6 +2,10 @@ stages:
   - package
   - deploy
 
+variables:
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+
 package:
   stage: package
   tags:
@@ -9,10 +13,10 @@ package:
     - common
     - cpu
     - dind
-    - external
+    - internal
   image: docker:latest
   services:
-    - docker:dind
+    - docker:24-dind
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
@@ -36,7 +40,7 @@ deploy_mock:
     - common
     - cpu
     - internal
-  script: "echo 'DEPLOYMENT SIMULATION' && echo 'Version: $CI_COMMIT_SHORT_SHA' && echo 'Mock deployment completed'"
+  script: echo "DEPLOYMENT SIMULATION" && echo "Version: $CI_COMMIT_SHORT_SHA" && echo "Mock deployment completed"
   only:
     - main
     - master

@@ -52,7 +52,7 @@ services:
     build: ./frontend
     container_name: project_frontend
     ports:
-      - "8190:80"
+      - "8081:80"
     depends_on:
       backend:
         condition: service_started

@@ -1,0 +1,4 @@
+ansible>=8.0.0
+ansible-core>=2.15.0
+PyYAML>=6.0
+Jinja2>=3.1

@@ -1,0 +1,28 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+
+# Ansible
+*.retry
+.ansible/
+ansible.log
+
+# Файлы редакторов и ОС
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Временные файлы vault
+vault_pass.txt
+vault.pass

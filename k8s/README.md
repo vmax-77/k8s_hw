@@ -19,16 +19,16 @@ cd docker-compose-template/backend
 docker build -t backend:local .
 cd ../frontend
 docker build -t frontend:local .
+cd ../..
 ```
 
 ### 3. Примените все манифесты
 ``` bash
-kubectl apply -f k8s/namespace.yaml
-kubectl apply -f k8s/postgres.yaml
-kubectl apply -f k8s/backend.yaml
-kubectl apply -f k8s/frontend.yaml
-kubectl apply -f k8s/adminer.yaml
-kubectl apply -f k8s/ingress.yaml
+kubectl apply -f k8s/
+```
+если не появляется ADDRESS, нужно включить ingress controller:
+```bash
+minikube addons enable ingress
 ```
 
 ### 4. Проверьте статус
@@ -42,4 +42,7 @@ kubectl get ingress -n app-namespace
 ```bash
 minikube ip
 ```
-Перейдите в браузере по адресу `http://<IP-адрес>/` (или `http://<IP-адрес>/api`, `http://<IP-адрес>/db`)
+Перейдите в браузере по адресу `http://<IP-адрес>/`:
+* `http://<IP-адрес>/` – frontend
+* `http://<IP-адрес>/api` – backend API
+* `http://<IP-адрес>/db` – adminer (логин: `postgres`, пароль: `postgres`, сервер: `postgres-service`)
